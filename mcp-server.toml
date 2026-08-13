@@ -1,0 +1,200 @@
+server_id = "mcp_compliance"
+display_name = "Compliance"
+version = "1.1.0"
+domain = "compliance"
+sdk_version = "0.2.0"
+risk_level = "critical"
+writes_allowed = "gated"
+transports = ["stdio"]
+credentials = []
+governance_gates = ["mrtr_approval"]
+environments = ["development", "staging", "production"]
+
+[[tools]]
+name = "framework_create"
+description = "Register a compliance framework (GDPR, SOX, HIPAA, ISO27001, PCI-DSS, SOC2, NIST, custom)."
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "framework_list"
+description = "List all registered compliance frameworks."
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "policy_create"
+description = "Create a compliance policy (data protection, access control, incident response, etc)."
+risk_class = "identity_security_action"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "policy_list"
+description = "List all policies with review status."
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "control_create"
+description = "Create a control (preventive, detective, corrective) linked to a policy."
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "control_list"
+description = "List all controls with testing status."
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "control_test"
+description = "Mark a control as tested. Updates last_tested timestamp."
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "audit_create"
+description = "Create an audit (internal, external, certification). Tracks scope, auditor, due date."
+risk_class = "external_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "audit_list"
+description = "List all audits with status and findings count."
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "finding_create"
+description = "Record an audit finding (critical, high, medium, low). Links to audit and optionally to a control."
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "finding_update"
+description = "Update finding status (open, in_progress, remediated, accepted, closed)."
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "finding_list"
+description = "List findings, optionally filtered by audit or severity."
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "evidence_collect"
+description = "Collect evidence for a control (screenshot, log, report, attestation, config export)."
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "evidence_list"
+description = "List evidence collected for a control."
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "risk_create"
+description = "Create a risk assessment (likelihood 1-5 x impact 1-5 = score). Auto-calculates risk level."
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "risk_list"
+description = "List all risks sorted by score (highest first). Shows risk matrix summary."
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "gap_analysis"
+description = "Run gap analysis for a framework: which policies have controls, which controls have evidence, which are untested."
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "training_create"
+description = "Create compliance training requirement (GDPR awareness, security, etc). Assign to users."
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "training_complete"
+description = "Mark training as completed by a user."
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "training_list"
+description = "List training requirements with completion rates."
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "dsar_create"
+description = "Create a DSAR (Data Subject Access Request) for GDPR compliance. Types: access, erasure, portability, rectification, restriction."
+risk_class = "identity_security_action"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "dsar_update"
+description = "Update DSAR status (received, in_progress, completed, denied)."
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "dsar_list"
+description = "List all DSARs with status and SLA compliance (30-day GDPR deadline)."
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "incident_create"
+description = "Report a compliance/security incident (data breach, unauthorized access, policy violation)."
+risk_class = "identity_security_action"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "incident_update"
+description = "Update incident status (reported, investigating, contained, resolved, closed)."
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "incident_list"
+description = "List all incidents with severity and status."
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "dashboard"
+description = "Compliance dashboard: framework coverage, open findings, risk summary, overdue DSARs, incident count."
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
