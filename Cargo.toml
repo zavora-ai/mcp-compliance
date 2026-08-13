@@ -1,6 +1,6 @@
 [package]
 name = "mcp-compliance"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 rust-version = "1.94.1"
 description = "MCP server for regulatory compliance — policies, controls, audits, findings, evidence, risk assessments, GDPR/SOX/HIPAA/ISO27001/PCI-DSS frameworks"
