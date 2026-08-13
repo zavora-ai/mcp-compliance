@@ -87,7 +87,7 @@ impl ComplianceServer {
     }
 }
 
-#[tool_router(server_handler)]
+#[tool_router]
 impl ComplianceServer {
     // === Frameworks ===
 
@@ -376,4 +376,11 @@ impl ComplianceServer {
         let frameworks = self.frameworks.lock().unwrap().len();
         json!({"frameworks": frameworks, "policies": policies, "controls": controls, "open_findings": open_findings, "critical_findings": critical_findings, "critical_risks": critical_risks, "overdue_dsars": overdue_dsars, "open_incidents": open_incidents}).to_string()
     }
+}
+
+adk_mcp_sdk::mcp_2026_server! {
+    server: ComplianceServer,
+    task_tools: ["evidence_collect"],
+    approval_tools: ["framework_create", "policy_create", "control_create", "audit_create", "finding_create", "finding_update", "risk_create", "training_create", "dsar_create", "dsar_update", "incident_create", "incident_update"],
+    cache_ttl_ms: 60_000,
 }
